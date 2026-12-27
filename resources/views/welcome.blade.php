@@ -5,8 +5,8 @@
     <div>
         <p class="kicker">Онлайн-запись на услуги</p>
         <h1>У каждого<br>своё <em>время.</em></h1>
-        <p class="lead">Следите за расписанием специалистов, новыми услугами и изменениями в графике работы.</p>
-        <a href="#latest" class="pill large">Смотреть новости <span aria-hidden="true">→</span></a>
+        <p class="lead">Выберите услугу, специалиста и удобное время. Управляйте записями в личном кабинете.</p>
+        <a href="{{ route('businesses.index') }}" class="pill large">Выбрать услугу <span aria-hidden="true">→</span></a>
     </div>
     <div class="hero-art">@include('news.art', ['variant' => 2])</div>
 </section>

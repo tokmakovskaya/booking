@@ -23,6 +23,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $items = request()->user()->appointments()->with(['specialist', 'service.business'])
+            ->orderByDesc('starts_at')->paginate(15);
+
+        return view('home', compact('items'));
     }
 }

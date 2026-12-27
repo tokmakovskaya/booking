@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\NewsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -24,3 +25,13 @@ Route::resource('news', NewsController::class)
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/businesses', [BookingController::class, 'index'])->name('businesses.index');
+Route::get('/businesses/{business}', [BookingController::class, 'show'])->name('businesses.show');
+Route::get('/services/{service}/schedule', [BookingController::class, 'schedule'])->name('services.schedule');
+Route::middleware('auth')->group(function () {
+    Route::get('/appointments/create', [BookingController::class, 'confirm'])->name('appointments.create');
+    Route::post('/appointments', [BookingController::class, 'store'])->name('appointments.store');
+    Route::patch('/appointments/{id}/cancel', [BookingController::class, 'cancel'])
+        ->whereNumber('id')->name('appointments.cancel');
+});

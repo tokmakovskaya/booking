@@ -9,6 +9,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Appointment extends Model
 {
+    public const LABELS = [
+        'pending' => 'На рассмотрении',
+        'confirmed' => 'Подтверждена',
+        'cancelled' => 'Отменена',
+        'completed' => 'Завершена',
+    ];
+
     protected $fillable = [
         'user_id',
         'service_id',

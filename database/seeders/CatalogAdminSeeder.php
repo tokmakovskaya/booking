@@ -24,6 +24,8 @@ class CatalogAdminSeeder extends Seeder
                 ['businesses', 'Предприятия', 'fa-building-o'],
                 ['services', 'Услуги', 'fa-list-alt'],
                 ['specialists', 'Специалисты', 'fa-users'],
+                ['work-intervals', 'Расписание', 'fa-calendar'],
+                ['appointments', 'Записи', 'fa-calendar-check-o'],
             ] as $order => [$uri, $title, $icon]) {
                 Menu::updateOrCreate(['uri' => $uri], [
                     'title' => $title, 'icon' => $icon, 'order' => $order + 2, 'parent_id' => 0,

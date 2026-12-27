@@ -30,6 +30,11 @@ class RegisterController extends Controller
      */
     protected $redirectTo = '/home';
 
+    protected function registered($request, $user)
+    {
+        return redirect()->intended($this->redirectTo);
+    }
+
     /**
      * Create a new controller instance.
      *

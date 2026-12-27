@@ -1,66 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Booking · онлайн-запись на услуги
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Клиент находит предприятие, выбирает услугу и свободное время специалиста. Администратор ведёт справочники, публикует новости, задаёт смены и обрабатывает заявки. В роли заказа выступает запись на конкретный визит.
 
-## About Laravel
+Учебный проект для локальной демонстрации. Проверен на macOS с PHP 8.3, Composer 2, Node.js 22, MySQL 8.4 и SQLite. Стек включает Laravel 10, Eloquent, Laravel UI, Blade, Bootstrap, Vite и Laravel-admin 1.8. У зависимостей этой версии есть известные уязвимости. Используйте только тестовые данные и локальный адрес. Не размещайте приложение в открытом доступе.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Установка
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Нужны Git, PHP с mbstring, XML, PDO SQLite и для MySQL также PDO MySQL, Composer, Node.js и npm.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```sh
+git clone https://github.com/tokmakovskaya/booking.git
+cd booking
+cp .env.example .env
+composer install
+php artisan key:generate
+npm ci
+npm run build
+php artisan vendor:publish --tag=laravel-admin-assets
+```
 
-## Learning Laravel
+Выберите одну базу для новой установки. Оставьте APP_ENV=local.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* **MySQL**. В phpMyAdmin создайте пустую базу booking с кодировкой utf8mb4. Предоставьте локальному пользователю права на неё. Заполните DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME и DB_PASSWORD в .env.
+* **SQLite**. Выполните `touch database/db.sqlite` и `echo "$PWD/database/db.sqlite"`. Укажите в .env значение sqlite для DB_CONNECTION и выведенный абсолютный путь в кавычках для DB_DATABASE.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```sh
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+При первом заполнении сохраните случайный пароль из строки `editor` в терминале. Обычный пользователь регистрируется отдельно. Для обновления демонстрационной недели выполните `php artisan db:seed --class=DemoSeeder`. Существующие пересекающиеся смены сохраняются.
 
-## Laravel Sponsors
+## Проверка сценария
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Откройте [главную](http://127.0.0.1:8000/) и новость. В [каталоге](http://127.0.0.1:8000/businesses) найдите «Линия», выберите стрижку у Анны на завтра.
+2. Выберите время, зарегистрируйтесь с учебным email и паролем от 8 символов. Укажите вымышленный телефон из 7–15 цифр. Проверьте цену и статус в [кабинете](http://127.0.0.1:8000/home).
+3. В другом окне войдите в [панель](http://127.0.0.1:8000/admin) как editor. В «Записях» подтвердите заявку. Обновите кабинет клиента, отмените будущий визит и снова откройте расписание. Время снова доступно.
+4. В «Расписании» добавьте смену без пересечений. В [руководстве по панели](app/Admin/README.md) описаны формы и архив. Для просмотра маршрутов выполните `php artisan route:list`.
 
-### Premium Partners
+## Карта приложения
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+| Доступ | Маршруты | Действия |
+|---|---|---|
+| Все | /, /news, /news/{id}, /businesses, /businesses/{id} | Публикации, поиск по названию, услуги |
+| Все | /services/{id}/schedule | Выбор даты и исполнителя |
+| Гость | /register, /login | Регистрация и вход |
+| Клиент | /appointments/create, POST /appointments | Телефон, комментарий, подтверждение времени |
+| Клиент | /home, PATCH /appointments/{id}/cancel | Список своих визитов и отмена до начала |
+| Администратор | /admin/news, /admin/businesses, /admin/services, /admin/specialists | Создание, просмотр, изменение, публикация или архивирование |
+| Администратор | /admin/work-intervals, /admin/appointments | Смены, фильтры и обработка заявок |
 
-## Contributing
+## Данные и связи
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Таблица users уже хранит клиента и его электронную почту. Учётные записи администратора хранятся отдельно в admin_users. Таблица news остаётся общей для платформы. Для новых таблиц первичный ключ id — BIGINT UNSIGNED AUTO_INCREMENT. Все внешние ключи с суффиксом _id имеют тип BIGINT UNSIGNED. В каждой новой таблице предусмотрены created_at и updated_at типа TIMESTAMP NULL. Знак ? означает, что поле допускает NULL.
 
-## Code of Conduct
+| Новая таблица | Поля помимо id и временных меток |
+|---|---|
+| businesses | name VARCHAR(150), address VARCHAR(255), phone VARCHAR(32), timezone VARCHAR(64), description TEXT?, is_active BOOLEAN, deleted_at TIMESTAMP? |
+| services | business_id, name VARCHAR(150), description TEXT?, duration_minutes SMALLINT UNSIGNED, price DECIMAL(10,2), is_active BOOLEAN, deleted_at TIMESTAMP? |
+| specialists | business_id, name VARCHAR(150), position VARCHAR(120), bio TEXT?, is_active BOOLEAN, deleted_at TIMESTAMP? |
+| service_specialist | service_id, specialist_id. Уникальная пара (service_id, specialist_id) |
+| work_intervals | specialist_id, starts_at DATETIME, ends_at DATETIME. Индекс (specialist_id, starts_at) |
+| appointments | user_id, service_id, specialist_id, starts_at DATETIME, ends_at DATETIME, price DECIMAL(10,2), phone VARCHAR(32), comment TEXT?, status VARCHAR(20), cancelled_at DATETIME?. Индексы (specialist_id, starts_at, ends_at) и (user_id, starts_at) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Цена и время окончания фиксируются при оформлении заказа. Изменение цены или продолжительности услуги не пересчитывает существующий заказ. Время хранится в UTC, на экране отображается с учётом часового пояса предприятия. Для сохранения истории связанные с заказами справочники архивируются. Физическое удаление связанных данных ограничивается внешними ключами.
 
-## Security Vulnerabilities
+### Связи
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- businesses 1 → N services и businesses 1 → N specialists.
+- services N ↔ M specialists через service_specialist. Можно назначить услугу только специалисту того же предприятия.
+- specialists 1 → N work_intervals.
 
-## License
+- users, services и specialists имеют по отношению 1 → N к appointments.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```mermaid
+erDiagram
+    businesses ||--o{ services : offers
+    businesses ||--o{ specialists : employs
+    services ||--o{ service_specialist : includes
+    specialists ||--o{ service_specialist : performs
+    specialists ||--o{ work_intervals : works
+    users ||--o{ appointments : books
+    services ||--o{ appointments : requested
+    specialists ||--o{ appointments : handles
+```
+
+## Правила записи
+
+[Schedule](app/Services/Schedule.php) строит варианты начала через 15 минут от начала смены. Визит целиком помещается в смену. При сохранении транзакция повторно проверяет доступность и берёт цену из базы. В MySQL операции с расписанием одного специалиста блокируют его строку на время проверки. Для проверки параллельных запросов используйте MySQL.
+
+Ожидающая заявка (pending) и подтверждённая (confirmed) занимают время. Администратор подтверждает ожидающую заявку, отменяет активную (cancelled) или завершает подтверждённую после окончания визита (completed). Изменение и удаление смены с активными записями запрещено.

@@ -16,7 +16,7 @@
                 <path d="M9 18l6 6 12-13" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>Booking
         </a>
-        <a class="navitem start" href="{{ url('/') }}" @if(request()->is('/')) aria-current="page" @endif>Главная</a>
+        <a class="navitem" href="{{ route('businesses.index') }}" @if(request()->routeIs('businesses.*','services.*')) aria-current="page" @endif>Каталог</a>
         <a class="navitem" href="{{ route('news.index') }}" @if(request()->routeIs('news.*')) aria-current="page" @endif>Новости</a>
         @guest
             <a class="pill ms-auto" href="{{ route('login') }}">Войти</a>
