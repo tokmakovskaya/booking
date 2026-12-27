@@ -27,6 +27,7 @@ class DemoSeeder extends Seeder
             $business = Business::firstOrCreate(compact('name', 'address'), [
                 'description' => $description, 'phone' => '+7 000 000-00-0'.($index + 1), 'timezone' => 'Europe/Moscow',
             ]);
+            $businessIds[$index] = $business->id;
             $ids = [];
             foreach ($services as [$label, $duration, $price]) {
                 $ids[] = $business->services()->firstOrCreate(['name' => $label], [
@@ -49,11 +50,11 @@ class DemoSeeder extends Seeder
 
         if (! News::withTrashed()->exists()) {
             foreach ([
-                ['Запись на неделю', 'Выберите удобный день для визита.', 'В каталоге выберите предприятие, услугу и специалиста. Свободные интервалы показаны в местном времени.'],
-                ['Как отменить визит', 'Планы изменились? Откройте личный кабинет.', 'До начала визита кнопку отмены можно найти в разделе «Мои записи». После отмены время снова доступно.'],
-                ['Как узнать статус', 'Проверяйте подтверждение в кабинете.', 'Сразу после оформления статус записи — «На рассмотрении». Администратор проверит заявку и подтвердит визит.'],
-            ] as $i => [$title, $preview, $content]) {
-                News::create(compact('title', 'preview', 'content') + ['published_at' => now()->subDays($i), 'is_active' => true]);
+                [$businessIds[0], 'Открыта запись на неделю', 'Выберите время для стрижки или укладки.', 'Анна выполняет стрижки и укладки, Мария — укладки. Доступное время указано в расписании студии.'],
+                [$businessIds[1], 'Семейные фотосессии', 'Открыта запись на съёмку с Ильёй.', 'На семейную фотосессию отводится один час. Выберите услугу и удобное время в расписании мастерской.'],
+                [null, 'Как узнать статус', 'Проверяйте подтверждение в кабинете.', 'Сразу после оформления статус записи — «На рассмотрении». Администратор проверит заявку и подтвердит визит.'],
+            ] as $i => [$businessId, $title, $preview, $content]) {
+                News::create(compact('title', 'preview', 'content') + ['business_id' => $businessId, 'published_at' => now()->subDays($i), 'is_active' => true]);
             }
         }
     }

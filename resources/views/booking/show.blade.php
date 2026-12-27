@@ -17,5 +17,9 @@
     @empty
         <p>Доступных услуг пока нет.</p>
     @endforelse
+    @if ($items->isNotEmpty())
+        <h2 class="mt-5 mb-4">Новости предприятия</h2>
+        @include('news.cards')
+    @endif
 </section>
 @endsection

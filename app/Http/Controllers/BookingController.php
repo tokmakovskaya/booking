@@ -26,7 +26,9 @@ class BookingController extends BaseController
         abort_unless($business->is_active, 404);
         $services = $business->services()->where('is_active', true)->orderBy('name')->get();
 
-        return view('booking.show', compact('business', 'services'));
+        $items = $business->news()->published()->get();
+
+        return view('booking.show', compact('business', 'services', 'items'));
     }
 
     public function schedule(Request $request, Service $service, Schedule $schedule)

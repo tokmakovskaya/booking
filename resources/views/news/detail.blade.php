@@ -7,6 +7,7 @@
     <div class="row align-items-center g-5">
         <div class="col-lg-7">
             <time datetime="{{ $item->published_at->toAtomString() }}">{{ $item->published_at->locale('ru')->isoFormat('D MMMM YYYY') }}</time>
+            @include('news.source')
             <h1>{{ $item->title }}</h1>
             <p class="lead">{{ $item->preview }}</p>
             <div class="copy">{{ $item->content }}</div>
