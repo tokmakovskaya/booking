@@ -8,12 +8,16 @@ use Illuminate\View\View;
 
 class NewsController extends BaseController
 {
+    public function homepage(): View
+    {
+        $items = $this->publishedNews()->limit(3)->get();
+
+        return view('welcome', compact('items'));
+    }
+
     public function index(): View
     {
-        $items = $this->publishedNews()
-            ->latest('published_at')
-            ->orderByDesc('id')
-            ->get();
+        $items = $this->publishedNews()->get();
 
         return view('news.index', compact('items'));
     }
@@ -29,6 +33,8 @@ class NewsController extends BaseController
     {
         return News::query()
             ->where('is_active', true)
-            ->where('published_at', '<=', now());
+            ->where('published_at', '<=', now())
+            ->latest('published_at')
+            ->orderByDesc('id');
     }
 }

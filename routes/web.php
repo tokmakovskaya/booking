@@ -15,9 +15,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [NewsController::class, 'homepage'])->name('welcome');
 
 Route::resource('news', NewsController::class)
     ->only(['index', 'show'])
